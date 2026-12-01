@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gancho · Firmá documentos con tu cédula</title>
+  <meta name="description" content="Gancho es una aplicación libre para firmar PDFs y otros archivos con la cédula de identidad electrónica uruguaya. Sin drivers extra, para macOS, Windows y Linux.">
+  <meta property="og:title" content="Gancho · Firmá documentos con tu cédula">
+  <meta property="og:description" content="Firma digital de PDFs y otros archivos con la cédula de identidad uruguaya. Libre y de código abierto.">
+  <meta property="og:image" content="img/gancho.png">
+  <meta name="theme-color" content="#eef3f8">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="download.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#">
+        <img src="img/favicon.png" alt="" width="30" height="30">
+        <span>Gancho</span>
+      </a>
+      <nav class="topnav" aria-label="Secciones">
+        <a href="#que-hace">Qué hace</a>
+        <a href="#como">Cómo se usa</a>
+        <a href="#descargar">Descargar</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="gh" href="https://github.com/thistinct/gancho">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="sheet form">
+          <div class="box title-box">
+            <h1>Firmá documentos con tu&nbsp;cédula.</h1>
+          </div>
+          <div class="box id-box">
+            <span class="cap">Formulario</span>
+            <img src="img/gancho.png" alt="Ícono de Gancho: una cédula en un lector, con una lapicera firmando" width="256" height="256">
+            <span class="form-code">Gancho <b data-version>0.1.0</b></span>
+          </div>
+
+          <div class="box lead-box">
+            <span class="cap">Instrucciones</span>
+            <p class="lead">
+              Gancho usa el chip de tu cédula de identidad electrónica para firmar PDFs y cualquier
+              otro archivo con firma digital. Enchufás el lector, elegís los archivos, ponés tu PIN y listo.
+              Sin instalar drivers de terceros.
+            </p>
+          </div>
+
+          <div class="box field">
+            <span class="cap">Archivos</span>
+            <span class="typed">contrato.pdf<br>planilla.xlsx</span>
+          </div>
+          <div class="box field">
+            <span class="cap">Titular</span>
+            <span class="typed">María Pérez</span>
+          </div>
+          <div class="box field">
+            <span class="cap">Hora de la firma</span>
+            <span class="typed">Certificada por servidor</span>
+          </div>
+          <div class="box field">
+            <span class="cap">PIN</span>
+            <span class="typed">••••</span>
+          </div>
+
+          <div class="box action-box">
+            <span class="cap">Descargar</span>
+            <div class="cta">
+              <a class="button primary" id="hero-download" href="#descargar">Descargar Gancho</a>
+              <a class="button" href="#descargar">Todos los sistemas</a>
+              <a class="text-link" href="https://github.com/thistinct/gancho">Ver el código</a>
+            </div>
+            <div class="stamp" aria-hidden="true">
+              <span class="stamp-word">Firmado</span>
+              <span class="stamp-line">con cédula · Gancho</span>
+            </div>
+            <p class="fineprint">Libre y de código abierto · macOS, Windows y Linux · Aplicación de escritorio y línea de comandos</p>
+          </div>
+          <p class="sheet-note">Datos de ejemplo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="que-hace" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Qué hace</h2>
+          <p class="section-lead">Todo lo necesario para firmar y comprobar documentos con tu cédula, en tu computadora.</p>
+        </div>
+        <div class="grid features">
+          <article class="box feature wide">
+            <span class="cap">PDF · PAdES</span>
+            <h3>Firma PDFs</h3>
+            <p>Firmas PAdES, el estándar internacional para PDF, con el certificado de tu cédula. Un documento ya firmado se puede volver a firmar sin romper las firmas anteriores, así firman varias personas.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">Firma visible</span>
+            <h3>La firma donde vos quieras</h3>
+            <p>Ves una vista previa del PDF, elegís la página y arrastrás el recuadro con tu nombre y la fecha hasta donde va la firma. Así se ve también al imprimir.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">CAdES · .p7s</span>
+            <h3>Cualquier otro archivo</h3>
+            <p>Un Word, un Excel, una foto o un ZIP se firman en un archivo aparte (<code>.p7s</code>), sin tocar el original.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">En lote</span>
+            <h3>Varios archivos, un solo PIN</h3>
+            <p>Arrastrá todos los archivos a la ventana, o usá «Abrir con › Gancho» desde el Finder o el Explorador, y firmalos de una vez.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">Sello de tiempo</span>
+            <h3>Hora de la firma</h3>
+            <p>Usá la hora de tu computadora o pedí un sello de tiempo a un servidor, que certifica cuándo firmaste.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">Largo plazo</span>
+            <h3>Validez a largo plazo</h3>
+            <p>Opcionalmente, guarda dentro del PDF el estado del certificado, para que la firma se pueda comprobar aunque tu certificado venza.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">Verificar</span>
+            <h3>Verifica firmas</h3>
+            <p>Comprueba que el documento no cambió, que el certificado llega hasta la Autoridad Certificadora Raíz Nacional y si fue revocado. También reconoce firmas hechas con TuID de ANTEL.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">PC/SC</span>
+            <h3>Sin drivers extra</h3>
+            <p>Gancho habla directo con el chip a través del servicio de tarjetas inteligentes que ya trae tu sistema. No hace falta instalar el Classic Client de Thales.</p>
+          </article>
+          <article class="box feature">
+            <span class="cap">Actualizaciones</span>
+            <h3>Se actualiza sola</h3>
+            <p>Cuando sale una versión nueva, la aplicación te la ofrece al abrirla, comprueba la descarga y se reinicia.</p>
+          </article>
+          <article class="box feature wide accent">
+            <span class="cap">PIN</span>
+            <h3>Cuida tu PIN</h3>
+            <p>Antes de pedirte el PIN, Gancho mira cuántos intentos te quedan, y nunca usa el último. Tu cédula no se bloquea por un error de tipeo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como" class="section band">
+      <div class="wrap split">
+        <div>
+          <h2>Tres pasos</h2>
+          <ol class="steps">
+            <li>
+              <strong>Conectá el lector y poné la cédula.</strong>
+              <span>Gancho la encuentra sola, aunque tengas otras tarjetas o llaves de seguridad enchufadas, y te muestra el titular y la vigencia del certificado.</span>
+            </li>
+            <li>
+              <strong>Elegí los archivos.</strong>
+              <span>Arrastralos a la ventana o abrilos con Gancho. En un PDF, ubicá la firma visible sobre la página y, si querés, agregá un motivo y el lugar.</span>
+            </li>
+            <li>
+              <strong>Escribí tu PIN.</strong>
+              <span>Cada documento firmado se guarda al lado del original, como <code>contrato-firmado.pdf</code> o <code>planilla.xlsx.p7s</code>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="mock" aria-label="Así se ve la aplicación de escritorio">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Gancho</span></div>
+          <div class="mock-body">
+            <p class="mock-title">Gancho</p>
+            <p class="mock-sub">Firmá PDFs y otros archivos con tu cédula de identidad.</p>
+            <div class="mock-card">
+              <div class="mock-row"><b>Cédula</b><span class="mock-link">Actualizar</span></div>
+              <dl>
+                <dt>Titular</dt><dd>María Pérez</dd>
+                <dt>Vigencia</dt><dd>hasta el 16/10/2031</dd>
+                <dt>PIN</dt><dd>3 intentos</dd>
+              </dl>
+            </div>
+            <div class="mock-tabs"><span class="on">Firmar</span><span>Verificar</span></div>
+            <div class="mock-card">
+              <ul class="mock-files">
+                <li>contrato.pdf</li>
+                <li>anexo.pdf</li>
+              </ul>
+              <label class="mock-check"><span class="box-check on"></span> Mostrar la firma en el documento</label>
+              <div class="mock-page" aria-hidden="true">
+                <div class="mock-sheet">
+                  <i></i><i></i><i></i><i class="short"></i>
+                  <div class="mock-sig"><span>Firmado digitalmente por</span><b>María Pérez</b></div>
+                </div>
+              </div>
+              <label class="mock-check"><span class="radio on"></span> Hora de esta computadora</label>
+              <div class="mock-field"><span>PIN</span><div>••••</div></div>
+              <div class="mock-primary">Firmar 2 archivos</div>
+            </div>
+          </div>
+          <figcaption>La aplicación de escritorio. Los datos son de ejemplo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2>También en la terminal</h2>
+          <p>
+            El comando <code>gancho</code> hace lo mismo que la aplicación y sirve para firmar
+            en lote o desde tus propios scripts.
+          </p>
+          <ul class="ticks">
+            <li><code>devices</code> lista los lectores y si hay una cédula puesta.</li>
+            <li><code>certs</code> muestra tu certificado, sin pedir el PIN.</li>
+            <li><code>sign</code> firma uno o varios archivos con un solo PIN. Acepta <code>--visible</code>, <code>--time tsa</code>, <code>--lt</code>, <code>--reason</code> y <code>--location</code>.</li>
+            <li><code>verify</code> comprueba las firmas de un PDF o de un <code>.p7s</code>. No necesita la cédula.</li>
+            <li><code>ltv</code> agrega la validez a largo plazo a un PDF que ya está firmado.</li>
+          </ul>
+        </div>
+        <pre class="terminal" aria-label="Ejemplo de uso en la terminal"><code><span class="prompt">$</span> gancho sign contrato.pdf planilla.xlsx \
+    --visible --time tsa --lt
+PIN tries left: 3
+PIN: ••••
+<span class="ok">signed:</span> contrato-firmado.pdf
+<span class="ok">signature:</span> planilla.xlsx.p7s
+time:   certified by the timestamp server
+long-term validation data: included
+
+<span class="prompt">$</span> gancho verify contrato-firmado.pdf
+signature 1: Signature1
+  signer:    MARÍA PÉREZ
+  integrity: <span class="ok">ok</span>
+  coverage:  whole document
+  trust:     <span class="ok">ok</span>, chains to a trusted root
+  long-term: yes
+
+<span class="ok">the signature is valid</span></code></pre>
+      </div>
+    </section>
+
+    <section id="descargar" class="section band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Descargar</h2>
+          <p class="section-lead">
+            Necesitás un lector de tarjetas USB y tu cédula con el PIN que te dieron al tramitarla.
+            La aplicación de escritorio se actualiza sola cuando sale una versión nueva.
+          </p>
+        </div>
+        <div class="sheet grid downloads">
+          <article class="box dl" data-os="mac">
+            <span class="cap"><span class="tick" aria-hidden="true"></span>macOS</span>
+            <h3>macOS</h3>
+            <p>Para Macs con Apple Silicon o Intel. Firmada y notarizada por Apple.</p>
+            <div class="dl-links">
+              <a class="button primary" data-asset="macos-universal\.dmg$" href="https://github.com/thistinct/gancho/releases/latest">Descargar .dmg</a>
+            </div>
+            <p class="dl-note">No necesita nada más: el servicio de tarjetas inteligentes viene con el sistema.</p>
+          </article>
+          <article class="box dl" data-os="win">
+            <span class="cap"><span class="tick" aria-hidden="true"></span>Windows</span>
+            <h3>Windows</h3>
+            <p>Windows 10 y 11, de 64 bits.</p>
+            <div class="dl-links">
+              <a class="button primary" data-asset="windows-x64-setup\.exe$" href="https://github.com/thistinct/gancho/releases/latest">Descargar instalador</a>
+              <a class="button" data-asset="windows-x64\.msi$" href="https://github.com/thistinct/gancho/releases/latest">.msi</a>
+            </div>
+            <p class="dl-note">El instalador todavía no está firmado, así que Windows puede mostrar un aviso de SmartScreen. Tocá «Más información» y después «Ejecutar de todas formas».</p>
+          </article>
+          <article class="box dl" data-os="linux">
+            <span class="cap"><span class="tick" aria-hidden="true"></span>Linux</span>
+            <h3>Linux</h3>
+            <p>Para equipos de 64 bits (x86_64).</p>
+            <div class="dl-links">
+              <a class="button primary" data-asset="_amd64\.deb$" href="https://github.com/thistinct/gancho/releases/latest">.deb</a>
+              <a class="button" data-asset="\.x86_64\.rpm$" href="https://github.com/thistinct/gancho/releases/latest">.rpm</a>
+              <a class="button" data-asset="\.AppImage$" href="https://github.com/thistinct/gancho/releases/latest">AppImage</a>
+            </div>
+            <p class="dl-note">Necesita <code>pcscd</code>. Los paquetes <code>.deb</code> y <code>.rpm</code> lo instalan solos; con el AppImage, instalalo vos.</p>
+          </article>
+        </div>
+        <div class="os-notes">
+          <p><strong>Línea de comandos:</strong> el comando <code>gancho</code> para
+            <a data-asset="^gancho-cli-.*-macos-universal\.zip$" href="https://github.com/thistinct/gancho/releases/latest">macOS</a>,
+            <a data-asset="^gancho-cli-.*-windows-x86_64\.zip$" href="https://github.com/thistinct/gancho/releases/latest">Windows</a> y
+            <a data-asset="^gancho-cli-.*-linux-x86_64\.tar\.gz$" href="https://github.com/thistinct/gancho/releases/latest">Linux</a>.</p>
+          <p><strong>Todas las versiones</strong> y las sumas de verificación están en <a href="https://github.com/thistinct/gancho/releases">GitHub Releases</a>. También podés compilar Gancho desde el <a href="https://github.com/thistinct/gancho">código</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section">
+      <div class="wrap faq-wrap">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+          <details>
+            <summary>¿Qué lector necesito?</summary>
+            <p>Cualquier lector de tarjetas inteligentes USB común (los llamados lectores PC/SC o CCID). Son los mismos que se usan para la firma con cédula en los trámites del Estado.</p>
+          </details>
+
+          <details>
+            <summary>¿Tengo que instalar el driver de Thales (Classic Client)?</summary>
+            <p>No. Gancho le manda al chip los comandos documentados directamente. Si ya tenés el Classic Client u OpenSC instalado y preferís usarlo, el comando <code>gancho</code> también puede ir por ahí con <code>--backend pkcs11</code>.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué pasa si me equivoco con el PIN?</summary>
+            <p>La cédula se bloquea después de varios intentos fallidos. Gancho lee cuántos te quedan antes de pedirte el PIN (eso no gasta ningún intento) y se niega a usar el último, para que no la bloquees sin querer.</p>
+          </details>
+
+          <details>
+            <summary>¿Mi PIN o mi clave privada salen de la cédula?</summary>
+            <p>La clave privada nunca sale del chip: la firma la hace la propia cédula. El PIN va de tu computadora al lector y no se guarda en ningún lado. Gancho solo se conecta a internet para buscar actualizaciones, y cuando pedís un sello de tiempo o validez a largo plazo.</p>
+          </details>
+
+          <details>
+            <summary>¿Puedo firmar otros archivos además de PDF?</summary>
+            <p>Sí. Cualquier archivo se firma en un <code>.p7s</code> aparte, que queda al lado del original (por ejemplo <code>planilla.xlsx.p7s</code>). Para verificar la firma hacen falta los dos archivos. Es una firma CAdES estándar, que también se puede comprobar con otras herramientas.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué diferencia hay entre la hora de la computadora y el sello de tiempo?</summary>
+            <p>Con la hora de la computadora, la firma dice cuándo firmaste según tu reloj, y quien la verifica la ve como la hora que vos declarás. Con un sello de tiempo, un servidor externo certifica esa hora. Necesita internet.</p>
+          </details>
+
+          <details>
+            <summary>¿Para qué sirve la validez a largo plazo?</summary>
+            <p>Guarda dentro del PDF los certificados y la respuesta de la autoridad certificadora sobre si tu certificado estaba vigente. Así la firma se puede comprobar años después, aunque el certificado haya vencido. Conviene usarla junto con el sello de tiempo. Por ahora es solo para PDF.</p>
+          </details>
+
+          <details>
+            <summary>¿Las firmas sirven fuera de Gancho?</summary>
+            <p>Sí. Son firmas PAdES y CAdES estándar, que cualquier verificador puede comprobar, y llevan adentro los certificados de AC Ministerio del Interior para que se pueda llegar hasta la Autoridad Certificadora Raíz Nacional.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué comprueba Gancho al verificar?</summary>
+            <p>Que el documento no se modificó después de firmado (agregar otras firmas está permitido), que el certificado encadena hasta la raíz nacional, que estaba vigente al firmar, el sello de tiempo si lo hay y, en los PDF con validez a largo plazo, que el certificado no estaba revocado.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>
+        Software libre bajo licencia MIT o Apache 2.0.
+        <a href="https://github.com/thistinct/gancho">Código en GitHub</a>.
+      </p>
+      <p class="muted">Gancho es un proyecto independiente y no está afiliado al Ministerio del Interior, AGESIC ni ANTEL.</p>
+      <a class="made-by" href="https://thistinct.dev">
+        <span>Hecho por</span>
+        <img src="img/thistinct.png" alt="Thistinct" width="154" height="16">
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
