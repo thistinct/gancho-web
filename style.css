@@ -95,54 +95,27 @@ p { text-wrap: pretty; }
 }
 .box { position: relative; padding: 16px 20px 20px; min-width: 0; }
 
-/* Hero form */
-.hero { padding: 32px 0 88px; overflow-x: clip; }
-.form {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-areas:
-    "title title title id"
-    "lead  lead  lead  id"
-    "f1    f2    f3    f4"
-    "act   act   act   act";
-}
-.form > .box { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.title-box { grid-area: title; padding: 22px 28px 26px; }
-.id-box {
-  grid-area: id; border-right: 0 !important;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
-  background: color-mix(in srgb, var(--band) 55%, var(--sheet));
-}
-.id-box .cap { align-self: flex-start; }
-.id-box img { width: min(220px, 90%); filter: drop-shadow(0 18px 24px rgba(20, 33, 61, 0.25)); }
-.form-code { font: 700 14px var(--typed); letter-spacing: 0.04em; color: var(--ink); }
-.lead-box { grid-area: lead; padding: 16px 28px 24px; }
-.field { display: flex; flex-direction: column; gap: 12px; }
-.field:nth-child(4) { grid-area: f1; }
-.field:nth-child(5) { grid-area: f2; }
-.field:nth-child(6) { grid-area: f3; }
-.field:nth-child(7) { grid-area: f4; border-right: 0 !important; }
-.action-box { grid-area: act; border-bottom: 0 !important; border-right: 0 !important; padding: 20px 28px 26px; }
-
+/* Hero: headline, download, then the app itself */
+.hero { padding: 80px 0 0; text-align: center; overflow-x: clip; }
 .hero h1 {
-  margin-top: 6px;
-  font-size: clamp(44px, 6.6vw, 88px); line-height: 0.95; font-weight: 850;
+  margin: 0 auto; max-width: 12em;
+  font-size: clamp(44px, 7vw, 92px); line-height: 0.95; font-weight: 850;
   font-variation-settings: "wdth" 118; letter-spacing: -0.03em;
 }
-.lead { font-size: 20px; line-height: 1.55; color: var(--ink-2); margin: 12px 0 0; max-width: 40em; }
-.typed {
-  font: 400 19px/1.35 var(--typed); color: var(--ink);
-  padding-bottom: 4px; border-bottom: 1px dotted var(--rule);
+.lead { font-size: 20px; line-height: 1.55; color: var(--ink-2); margin: 24px auto 0; max-width: 36em; }
+.hero .cta { justify-content: center; margin-top: 32px; }
+.hero .fineprint { margin-top: 16px; }
+.hero-app { position: relative; max-width: 1080px; margin: 56px auto 0; }
+.hero-app img {
+  display: block; width: 100%; height: auto;
+  border: 1.5px solid var(--rule-strong); border-bottom: 0; border-radius: 12px 12px 0 0;
+  box-shadow: 0 40px 80px -20px rgba(20, 33, 61, 0.4);
 }
-.sheet-note {
-  position: absolute; right: 0; bottom: -30px; margin: 0;
-  font-size: 13px; color: var(--ink-2);
-}
+.hero + .section { border-top: 1.5px solid var(--rule-strong); }
 
 /* The stamp: lands once, inked */
 .stamp {
-  position: absolute; right: 5%; top: -46px; z-index: 2;
+  position: absolute; right: -40px; top: 120px; z-index: 2;
   display: flex; flex-direction: column; align-items: center;
   padding: 12px 26px 11px;
   color: var(--stamp);
@@ -155,7 +128,7 @@ p { text-wrap: pretty; }
   animation: stamp 900ms var(--ease) 500ms backwards;
 }
 .stamp-word {
-  font-size: 64px; line-height: 1; font-weight: 900;
+  font-size: 58px; line-height: 1; font-weight: 900;
   font-variation-settings: "wdth" 70; text-transform: uppercase; letter-spacing: 0.06em;
 }
 .stamp-line {
@@ -232,18 +205,11 @@ p { text-wrap: pretty; }
 .steps strong { display: block; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
 .steps span { color: var(--ink-2); }
 
-/* Screenshot of the desktop app */
-.como { grid-template-columns: 1fr; gap: 56px; }
+/* Three steps, side by side */
+.como { grid-template-columns: 1fr; gap: 0; }
 .como .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .como .steps li { padding-bottom: 0; }
 .como .steps li:not(:last-child)::after { display: none; }
-.shot { margin: 0; }
-.shot img {
-  display: block; width: 100%; height: auto;
-  border: 1.5px solid var(--rule-strong); border-radius: 10px;
-  box-shadow: 0 2px 0 rgba(20, 33, 61, 0.05), 0 40px 70px -24px rgba(20, 33, 61, 0.38);
-}
-.shot figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
 
 /* CLI */
 .ticks { padding: 0; margin: 24px 0 0; list-style: none; }
@@ -325,22 +291,8 @@ details p { margin: 0 0 22px; color: var(--ink-2); max-width: 40em; }
 p code, li code { white-space: nowrap; }
 
 @media (max-width: 900px) {
-  .hero { padding: 24px 0 72px; }
-  .form {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "title title"
-      "lead  lead"
-      "f1    f2"
-      "f3    f4"
-      "act   act";
-  }
-  .id-box { display: none; }
-  .title-box { border-right: 0 !important; }
-  .lead-box { border-right: 0 !important; }
-  .field:nth-child(5) { border-right: 0 !important; }
-  .field:nth-child(7) { border-right: 0 !important; }
-  .stamp { top: -30px; right: 4%; }
+  .hero { padding: 48px 0 0; }
+  .stamp { top: 24px; right: 3%; }
   .stamp-word { font-size: 38px; }
   .section { padding: 72px 0; }
   .section-head, .split, .como, .faq-wrap { grid-template-columns: 1fr; }
@@ -354,11 +306,11 @@ p code, li code { white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
-  .title-box, .lead-box, .action-box { padding-left: 20px; padding-right: 20px; }
   .lead { font-size: 18px; }
-  .stamp { top: -92px; right: 3%; }
+  .stamp { top: 8px; padding: 6px 12px 5px; }
+  .stamp-word { font-size: 26px; }
+  .stamp-line { font-size: 9px; }
   .hero h1 { font-size: 12.4vw; font-variation-settings: "wdth" 108; }
-  .typed { font-size: 16px; }
   .hero .button { width: 100%; justify-content: center; }
   .footer-inner { grid-template-columns: 1fr; }
   .made-by { grid-column: 1; grid-row: auto; margin-top: 22px; }
